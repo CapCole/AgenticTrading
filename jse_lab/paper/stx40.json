@@ -2,10 +2,12 @@
   "name": "stx40",
   "start": "2026-11-09",
   "capital": 100000.0,
-  "cash": 100000.0,
-  "shares": {},
+  "cash": 0.0,
+  "shares": {
+    "STX40.JO": 921.1246059707028
+  },
   "pending": {
-    "decided": "2026-11-09",
+    "decided": "2026-11-17",
     "weights": {
       "STX40.JO": 1.0
     }
@@ -14,7 +16,18 @@
     {
       "date": "2026-11-09",
       "equity": 100000.0
+    },
+    {
+      "date": "2026-11-17",
+      "equity": 96478.59
     }
   ],
-  "trades": []
+  "trades": [
+    {
+      "date": "2026-11-10",
+      "ticker": "STX40.JO",
+      "value": 99352.5,
+      "cost": 647.5
+    }
+  ]
 }
