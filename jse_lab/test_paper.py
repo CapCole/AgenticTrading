@@ -7,7 +7,7 @@ import unittest
 import pandas as pd
 
 from config import BacktestConfig
-from paper import HoldAgent, completed_bars, new_ledger, step
+from paper import HoldAgent, completed_bars, drop_stale_tail, new_ledger, step
 
 DAYS = pd.bdate_range("2026-11-02", periods=6)  # Mon 2 Nov .. Mon 9 Nov
 
@@ -91,6 +91,22 @@ class HoldAgentTest(unittest.TestCase):
         self.assertEqual(agent.decide(DAYS[0], closes, {}, 1.0), {"AAA": 0.5, "BBB": 0.5})
         held = {"AAA": 0.6, "BBB": 0.4}
         self.assertEqual(agent.decide(DAYS[1], closes, held, 1.0), held)
+
+
+class StaleTailTest(unittest.TestCase):
+    def test_a_last_row_that_repeats_the_day_before_is_dropped(self):
+        opens, closes = _frames()
+        closes.iloc[:] = [[100.0 + i, 200.0 + i] for i in range(len(DAYS))]
+        closes.iloc[-1] = closes.iloc[-2]
+        o, c = drop_stale_tail(opens, closes)
+        self.assertEqual(c.index[-1], DAYS[-2])
+        self.assertEqual(o.index[-1], DAYS[-2])
+
+    def test_a_last_row_with_fresh_prices_is_kept(self):
+        opens, closes = _frames()
+        closes.iloc[:] = [[100.0 + i, 200.0 + i] for i in range(len(DAYS))]
+        _, c = drop_stale_tail(opens, closes)
+        self.assertEqual(c.index[-1], DAYS[-1])
 
 
 class CompletedBarsTest(unittest.TestCase):

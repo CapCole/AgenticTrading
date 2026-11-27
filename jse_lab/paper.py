@@ -23,6 +23,7 @@ PAPER_DIR = Path(__file__).parent / "paper"
 JSE_TZ = "Africa/Johannesburg"
 CLOSE_SETTLED = (17, 30)  # JSE closes 17:00; Yahoo's close is reliable after this
 HISTORY_START = "2023-01-01"  # enough for 200-day averages and 6-month returns
+MAX_REPEATED_SHARE = 0.5  # a last row where half the closes repeat yesterday's isn't filled in yet
 
 
 class HoldAgent:
@@ -49,6 +50,20 @@ def completed_bars(df: pd.DataFrame, now: pd.Timestamp) -> pd.DataFrame:
     settled = (local.hour, local.minute) >= CLOSE_SETTLED
     today = pd.Timestamp(local.date())
     return df[df.index <= today] if settled else df[df.index < today]
+
+
+def drop_stale_tail(opens: pd.DataFrame, closes: pd.DataFrame):
+    """Drop trailing rows whose closes mostly repeat the day before.
+
+    Early in the morning Yahoo can list the previous trading day before its prices are in,
+    and the loader's forward-fill then copies the day before's closes under the new date.
+    """
+    while len(closes) > 1:
+        repeated = (closes.iloc[-1] == closes.iloc[-2]).mean()
+        if repeated < MAX_REPEATED_SHARE:
+            break
+        opens, closes = opens.iloc[:-1], closes.iloc[:-1]
+    return opens, closes
 
 
 def _equity(cash: float, shares: dict, px: pd.Series) -> float:
@@ -152,6 +167,7 @@ def main():
     opens, closes = load_prices(universe + [BENCHMARK], HISTORY_START, refresh=True)
     now = pd.Timestamp(datetime.now().astimezone())
     opens, closes = completed_bars(opens, now), completed_bars(closes, now)
+    opens, closes = drop_stale_tail(opens, closes)
     universe = [t for t in universe if t in closes.columns]
 
     PAPER_DIR.mkdir(exist_ok=True)

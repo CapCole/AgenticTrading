@@ -1,0 +1,74 @@
+[
+ {
+  "id": "2026-11-10-CPI.JO",
+  "date": "2026-11-10",
+  "share": "CPI",
+  "side": "buy",
+  "value_r": 20000.0,
+  "cost_r": 129.5
+ },
+ {
+  "id": "2026-11-10-FSR.JO",
+  "date": "2026-11-10",
+  "share": "FSR",
+  "side": "buy",
+  "value_r": 20000.0,
+  "cost_r": 129.5
+ },
+ {
+  "id": "2026-11-10-NED.JO",
+  "date": "2026-11-10",
+  "share": "NED",
+  "side": "buy",
+  "value_r": 20000.0,
+  "cost_r": 129.5
+ },
+ {
+  "id": "2026-11-10-SHP.JO",
+  "date": "2026-11-10",
+  "share": "SHP",
+  "side": "buy",
+  "value_r": 20000.0,
+  "cost_r": 129.5
+ },
+ {
+  "id": "2026-11-10-SOL.JO",
+  "date": "2026-11-10",
+  "share": "SOL",
+  "side": "buy",
+  "value_r": 19352.5,
+  "cost_r": 129.5
+ },
+ {
+  "id": "2026-11-18-CPI.JO",
+  "date": "2026-11-18",
+  "share": "CPI",
+  "side": "sell",
+  "value_r": 19104.06,
+  "cost_r": 75.94
+ },
+ {
+  "id": "2026-11-18-FSR.JO",
+  "date": "2026-11-18",
+  "share": "FSR",
+  "side": "sell",
+  "value_r": 18830.77,
+  "cost_r": 74.85
+ },
+ {
+  "id": "2026-11-18-MTN.JO",
+  "date": "2026-11-18",
+  "share": "MTN",
+  "side": "buy",
+  "value_r": 19177.52,
+  "cost_r": 124.17
+ },
+ {
+  "id": "2026-11-18-VOD.JO",
+  "date": "2026-11-18",
+  "share": "VOD",
+  "side": "buy",
+  "value_r": 18358.17,
+  "cost_r": 124.17
+ }
+]

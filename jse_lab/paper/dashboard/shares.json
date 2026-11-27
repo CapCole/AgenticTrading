@@ -1,0 +1,128 @@
+[
+ {
+  "share": "NPN",
+  "return_pct": -18.78,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "ANG",
+  "return_pct": -16.66,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "PRX",
+  "return_pct": -16.53,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "AGL",
+  "return_pct": -13.43,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "GFI",
+  "return_pct": -11.99,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "WHL",
+  "return_pct": -11.39,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "IMP",
+  "return_pct": -10.67,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "NED",
+  "return_pct": -9.99,
+  "momentum_holds": true,
+  "momentum_next_target": false
+ },
+ {
+  "share": "SOL",
+  "return_pct": -9.36,
+  "momentum_holds": true,
+  "momentum_next_target": false
+ },
+ {
+  "share": "GLN",
+  "return_pct": -8.61,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "FSR",
+  "return_pct": -8.36,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "STX40",
+  "return_pct": -7.85,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "ABG",
+  "return_pct": -7.43,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "SBK",
+  "return_pct": -6.6,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "CPI",
+  "return_pct": -6.16,
+  "momentum_holds": false,
+  "momentum_next_target": true
+ },
+ {
+  "share": "BVT",
+  "return_pct": -0.76,
+  "momentum_holds": false,
+  "momentum_next_target": true
+ },
+ {
+  "share": "MTN",
+  "return_pct": 0.66,
+  "momentum_holds": true,
+  "momentum_next_target": false
+ },
+ {
+  "share": "SHP",
+  "return_pct": 2.9,
+  "momentum_holds": true,
+  "momentum_next_target": true
+ },
+ {
+  "share": "BTI",
+  "return_pct": 5.87,
+  "momentum_holds": false,
+  "momentum_next_target": true
+ },
+ {
+  "share": "CFR",
+  "return_pct": 6.35,
+  "momentum_holds": false,
+  "momentum_next_target": false
+ },
+ {
+  "share": "VOD",
+  "return_pct": 8.87,
+  "momentum_holds": true,
+  "momentum_next_target": true
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "2026-11-09": {
+    "sent": "2026-11-10",
+    "subject": "[TEST] JSE paper trading — week 0 (2026-11-09)",
+    "note": "Test send; ledgers started"
+  },
+  "2026-11-17": {
+    "sent": "2026-11-18",
+    "subject": "JSE paper trading — week 1 (2026-11-17)",
+    "note": "Due Mon 16 Nov; ran Wed 18 Nov 05:44 (app was closed). Yahoo had not filled 17 Nov yet, so these values are the 16 Nov closes; true 17 Nov values are in the daily chart.",
+    "stale_prices": true
+  },
+  "2026-11-26": {
+    "sent": "2026-11-27",
+    "subject": "JSE paper trading — week 2 (2026-11-26)",
+    "note": "Due Mon 23 Nov; ran Fri 27 Nov (app was closed)"
+  }
+}
