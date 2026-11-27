@@ -23,6 +23,9 @@ PAPER_DIR = Path(__file__).parent / "paper"
 JSE_TZ = "Africa/Johannesburg"
 CLOSE_SETTLED = (17, 30)  # JSE closes 17:00; Yahoo's close is reliable after this
 HISTORY_START = "2023-01-01"  # enough for 200-day averages and 6-month returns
+#: Names shown in reports and emails. "momentum" stays the internal id; the label avoids
+#: confusion with the Momentum financial-services group.
+LABELS = {"momentum": "Trend Top 5", "stx40": "STX40", "equal_weight": "Equal weight"}
 MAX_REPEATED_SHARE = 0.5  # a last row where half the closes repeat yesterday's isn't filled in yet
 
 
@@ -150,12 +153,12 @@ def _report(ledgers: dict) -> str:
         eq = led["history"][-1]["equity"]
         ret = eq / led["capital"] - 1
         costs = sum(t["cost"] for t in led["trades"])
-        lines.append(f"| {name} | {eq:,.0f} | {ret:+.2%} | {ret - b_ret:+.2%} | "
+        lines.append(f"| {LABELS.get(name, name)} | {eq:,.0f} | {ret:+.2%} | {ret - b_ret:+.2%} | "
                      f"{len(led['trades'])} | {costs:,.0f} |")
     mom = ledgers["momentum"]["pending"]
     if mom:
         picks = ", ".join(f"{t} {w:.0%}" for t, w in sorted(mom["weights"].items())) or "all cash"
-        lines += ["", f"Momentum target from the {mom['decided']} close "
+        lines += ["", f"{LABELS['momentum']} target from the {mom['decided']} close "
                   f"(filled at the next open on the next run): {picks}"]
     return "\n".join(lines) + "\n"
 

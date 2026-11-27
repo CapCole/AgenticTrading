@@ -7,7 +7,7 @@ import unittest
 import pandas as pd
 
 from config import BacktestConfig
-from paper import HoldAgent, completed_bars, drop_stale_tail, new_ledger, step
+from paper import HoldAgent, _report, completed_bars, drop_stale_tail, new_ledger, step
 
 DAYS = pd.bdate_range("2026-11-02", periods=6)  # Mon 2 Nov .. Mon 9 Nov
 
@@ -91,6 +91,18 @@ class HoldAgentTest(unittest.TestCase):
         self.assertEqual(agent.decide(DAYS[0], closes, {}, 1.0), {"AAA": 0.5, "BBB": 0.5})
         held = {"AAA": 0.6, "BBB": 0.4}
         self.assertEqual(agent.decide(DAYS[1], closes, held, 1.0), held)
+
+
+class ReportTest(unittest.TestCase):
+    def test_report_calls_the_momentum_portfolio_trend_top_5(self):
+        opens, closes = _frames()
+        cfg = BacktestConfig(capital=100_000.0)
+        leds = {n: step(new_ledger(n, cfg), opens, closes, FixedAgent({"AAA": 0.5}), cfg)
+                for n in ("momentum", "stx40", "equal_weight")}
+        text = _report(leds)
+        self.assertIn("| Trend Top 5 |", text)
+        self.assertIn("Trend Top 5 target from", text)
+        self.assertNotIn("momentum", text.lower())
 
 
 class StaleTailTest(unittest.TestCase):
